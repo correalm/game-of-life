@@ -1,0 +1,10 @@
+[workspace]
+authors = ["correalm <luismigueldasilva.99@gmail.com>"]
+channels = ["https://conda.modular.com/max", "conda-forge"]
+name = "life"
+platforms = ["osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
