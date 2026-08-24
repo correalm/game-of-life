@@ -12,4 +12,4 @@ def main():
       [0, 0, 0, 0, 0, 0, 0, 0],
     ])
 
-    print(grid.grid_str())
+    print(String(grid))

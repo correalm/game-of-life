@@ -1,12 +1,12 @@
 comptime board = List[List[Int]]
 
 @fieldwise_init
-struct Grid(Copyable):
+struct Grid(Copyable, Writable):
   var rows: Int
   var cols: Int
   var data: board
 
-  def grid_str(self) -> String:
+  def write_to(self, mut writer: Some[Writer]):
     var str = String()
 
     for row in range(self.rows):
@@ -18,4 +18,4 @@ struct Grid(Copyable):
       if row != self.rows-1:
         str += "\n"
 
-    return str
+    writer.write(str)
