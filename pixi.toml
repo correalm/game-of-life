@@ -6,6 +6,7 @@ platforms = ["osx-arm64"]
 version = "0.1.0"
 
 [tasks]
+life = "mojo run life.mojo"
 
 [dependencies]
 mojo = ">=1.0.0,<2"
