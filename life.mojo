@@ -1,12 +1,12 @@
 from grid import Grid
     
 def main() raises:
-    var life = Grid.random(8, 16)
+    var life = Grid.random(16, 32)
 
     print("Starting a new game\n")
 
     while True:
-      print(String(life))
+      print(life)
       var command = input("type 'q' to quit and 'e' to evolve: ")
 
       if command == 'e':

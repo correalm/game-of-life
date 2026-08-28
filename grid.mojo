@@ -57,15 +57,10 @@ struct Grid(Copyable, Writable):
 
 
   def write_to(self, mut writer: Some[Writer]):
-    var str = String()
-
     for row in range(self.rows):
       for col in range(self.cols):
-        str += String(self[row, col])
-      if row != self.rows-1:
-        str += "\n"
-
-    writer.write(str)
+        writer.write(self[row, col])
+      writer.write("\n")
 
   def __getitem__(self, row: Int, col: Int) -> Cell:
     return self.data[row][col].copy()
