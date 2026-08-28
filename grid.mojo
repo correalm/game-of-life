@@ -1,22 +1,21 @@
-from std import random
+from cell import Cell
 
-comptime board = List[List[Int]]
+comptime Board = List[List[Cell]]
 
 @fieldwise_init
 struct Grid(Copyable, Writable):
   var rows: Int
   var cols: Int
-  var data: board
+  var data: Board
 
   @staticmethod
   def random(rows: Int, cols: Int) -> Self:
-    random.seed()
-    var board: board = []
+    var board: Board = []
 
     for _ in range(rows):
-      var row_data: List[Int] = []
+      var row_data: List[Cell] = []
       for _ in range(cols):
-        row_data.append(Int(random.random_si64(0, 1)))
+        row_data.append(Cell.random())
 
       # transfer the row ownership to the list
       board.append(row_data^)
@@ -25,10 +24,10 @@ struct Grid(Copyable, Writable):
     return Self(rows, cols, board^)
 
   def evolve(self) -> Self:
-    var next_generation: board = []
+    var next_generation: Board = []
 
     for row in range(self.rows):
-      var row_data = List[Int]()
+      var row_data = List[Cell]()
 
       # using module to go back to the initial line
       var row_above = (row - 1) % self.rows
@@ -38,25 +37,19 @@ struct Grid(Copyable, Writable):
         var col_left = (col - 1) % self.cols
         var col_right = (col + 1) % self.cols
 
-        var num_neighbors = (
-          self[row_above, col]
-          + self[row_bellow, col]
-          + self[row, col_left]
-          + self[row, col_right]
-          + self[row_above, col_left]
-          + self[row_above, col_right]
-          + self[row_bellow, col_left]
-          + self[row_bellow, col_right]
-        )
+        var neighbors = [
+          self[row_above, col],
+          self[row_bellow, col],
+          self[row, col_left],
+          self[row, col_right],
+          self[row_above, col_left],
+          self[row_above, col_right],
+          self[row_bellow, col_left],
+          self[row_bellow, col_right]
+        ]
 
-        var new_state = 0
-
-        if self[row, col] == 1 and (num_neighbors == 2 or num_neighbors == 3):
-          new_state = 1
-        elif self[row, col] == 0 and num_neighbors == 3:
-          new_state = 1
-
-        row_data.append(new_state)
+        var cell = self[row, col]
+        row_data.append(cell.evolve(neighbors))
 
       next_generation.append(row_data^)
 
@@ -68,17 +61,11 @@ struct Grid(Copyable, Writable):
 
     for row in range(self.rows):
       for col in range(self.cols):
-        if self[row, col] == 1:
-          str += "*"
-        else:
-          str += " "
+        str += String(self[row, col])
       if row != self.rows-1:
         str += "\n"
 
     writer.write(str)
 
-  def __getitem__(self, row: Int, col: Int) -> Int:
-    return self.data[row][col]
-
-  def __setitem__(mut self, row: Int, col: Int, value: Int) -> None:
-    self.data[row][col] = value
+  def __getitem__(self, row: Int, col: Int) -> Cell:
+    return self.data[row][col].copy()
